@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Game Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid #e94560;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #e94560;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+        
+        .subtitle {
+            color: #888;
+            margin-top: 0.5rem;
+        }
+        
+        main {
+            flex: 1;
+            padding: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+        }
+        
+        .feature-card h3 {
+            color: #e94560;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .feature-card li {
+            color: #888;
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-card li::before {
+            content: "▸";
+            color: #e94560;
+            position: absolute;
+            left: 0;
+        }
+        
+        .status-bar {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #0f0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .status-bar .status {
+            color: #0f0;
+            font-weight: bold;
+        }
+        
+        .api-section {
+            margin-top: 3rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+        
+        .api-section h2 {
+            color: #e94560;
+            margin-bottom: 1.5rem;
+        }
+        
+        .endpoint {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .endpoint .method {
+            color: #0f0;
+            font-weight: bold;
+        }
+        
+        .endpoint .path {
+            color: #fff;
+            margin-left: 1rem;
+        }
+        
+        .endpoint .description {
+            color: #888;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #333;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #e94560;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rust Game Platform</h1>
+        <p class="subtitle">A comprehensive Web Game Platform built with Rust</p>
+    </header>
+    
+    <main>
+        <div class="status-bar">
+            <span class="status">●</span> Server is running | 
+            <span id="timestamp"></span>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>🎮 Game Engine</h3>
+                <p>Powered by Bevy ECS with custom entity system and component architecture.</p>
+                <ul>
+                    <li>Entity Component System</li>
+                    <li>Game State Management</li>
+                    <li>Input Handling</li>
+                    <li>Collision Detection</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🤖 AI Chatbot</h3>
+                <p>Intelligent game assistant with external API integration.</p>
+                <ul>
+                    <li>Kimi API Support</li>
+                    <li>Context Awareness</li>
+                    <li>Game Object Recognition</li>
+                    <li>Command Suggestions</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>👁️ YOLO Vision</h3>
+                <p>Real-time object detection using Candle ML framework.</p>
+                <ul>
+                    <li>80 COCO Classes</li>
+                    <li>Bounding Box Detection</li>
+                    <li>Object Tracking</li>
+                    <li>Game Integration</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🌐 Web Backend</h3>
+                <p>High-performance web server using Axum framework.</p>
+                <ul>
+                    <li>RESTful API</li>
+                    <li>WebSocket Support</li>
+                    <li>User Management</li>
+                    <li>Game Sessions</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⚡ Async Runtime</h3>
+                <p>Built on Tokio for high-performance async operations.</p>
+                <ul>
+                    <li>Task Management</li>
+                    <li>Channel Communication</li>
+                    <li>Concurrent Processing</li>
+                    <li>Rate Limiting</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎨 GUI Interface</h3>
+                <p>Modern UI built with Slint framework.</p>
+                <ul>
+                    <li>Chatbot Interface</li>
+                    <li>Game Controls</li>
+                    <li>YOLO Visualization</li>
+                    <li>Dashboard</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="api-section">
+            <h2>📡 API Endpoints</h2>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="path">/health</span>
+                <div class="description">Health check endpoint</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="path">/api/users</span>
+                <div class="description">List all users</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/users</span>
+                <div class="description">Create a new user</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <span class="path">/api/games</span>
+                <div class="description">List all games</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/games</span>
+                <div class="description">Create a new game</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <span class="path">/api/chat</span>
+                <div class="description">Send a chat message</div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method">WS</span>
+                <span class="path">/ws</span>
+                <div class="description">WebSocket connection for real-time updates</div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Built with ❤️ using Rust</p>
+        <div class="tech-stack">
+            <span class="tech-item">Tokio</span>
+            <span class="tech-item">Axum</span>
+            <span class="tech-item">Bevy</span>
+            <span class="tech-item">Candle</span>
+            <span class="tech-item">Slint</span>
+            <span class="tech-item">Nom</span>
+        </div>
+    </footer>
+    
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').textContent = now.toLocaleString();
+        }
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+    </script>
+</body>
+</html>
