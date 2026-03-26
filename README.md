@@ -391,3 +391,4 @@ For questions and support:
 ---
 
 Built with ❤️ in Rust
+# rust_game
